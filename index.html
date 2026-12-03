@@ -78,6 +78,9 @@ p{margin:0 0 1em}
 /* Nav */
 nav.top{position:fixed;top:0;left:0;right:0;z-index:80;color:var(--ink);pointer-events:none;transition:transform .7s cubic-bezier(.7,0,.2,1)}
 nav.top.hide{transform:translateY(-110%)}
+nav.top::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .4s,background .4s;z-index:-1}
+nav.top.bg::before{opacity:1}
+nav.top.light::before{background:color-mix(in srgb,var(--ink) 86%,transparent)}
 nav.top.light,body.menu-open nav.top{color:var(--paper)}
 body.menu-open nav.top .brand{color:var(--paper)}
 nav.top .nl .cta{border-color:currentColor}
@@ -310,17 +313,25 @@ body.menu-open #burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)
 
 /* FAQ */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px}
-.qa{border-top:1px solid var(--line)}
+.qa{border-top:1px solid var(--line);transition:background .4s}
 .qa:last-child{border-bottom:1px solid var(--line)}
-.qa button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:20px 0;font:300 clamp(20px,1.8vw,25px)/1.3 var(--serif)}
+.qa button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:16px;padding:22px 0;font:300 clamp(20px,1.7vw,24px)/1.3 var(--serif);color:var(--ink)}
 .qa button:focus-visible{outline:2px solid var(--red);outline-offset:4px}
-.qa .pm{width:40px;height:40px;flex:none;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .5s,background .4s}
+.qa .qn{font:500 13px var(--sans);color:var(--red)}
+.qa .pm{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);position:relative;transition:transform .5s,background .4s,border-color .4s}
 .qa .pm::before,.qa .pm::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1px;background:currentColor;transform:translate(-50%,-50%)}
 .qa .pm::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .5s}
-.qa.open .pm{background:var(--ink);color:var(--paper)}
-.qa.open .pm::after{transform:translate(-50%,-50%) rotate(0)}
+.qa button:hover .pm{border-color:var(--ink)}
+.qa.is-open .pm{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.qa.is-open .pm::after{transform:translate(-50%,-50%) rotate(0)}
 .qa .ans{height:0;overflow:hidden}
-.qa .ans p{color:var(--muted);padding:0 60px 28px 0;margin:0}
+.qa .ans p{color:var(--muted);padding:0 60px 26px 60px;margin:0;max-width:62ch;font-size:16.5px}
+.faq-side .lede{margin-top:22px}
+.faq-call{margin-top:34px;padding:24px 26px;border-radius:18px;background:var(--paper2);max-width:380px}
+.faq-call small{display:block;color:var(--muted);font-size:13.5px;margin-bottom:6px}
+.faq-call a{font:300 28px var(--serif);text-decoration:none;color:var(--ink)}
+.faq-call a:hover{color:var(--red)}
+@media(max-width:600px){.qa button{grid-template-columns:30px minmax(0,1fr) 40px;gap:10px}.qa .pm{width:40px;height:40px}.qa .ans p{padding:0 0 22px 40px}}
 @media(max-width:860px){.faq{grid-template-columns:1fr;gap:40px}}
 
 /* Contact */
@@ -486,7 +497,7 @@ footer.site a{text-decoration:none}footer.site a:hover{color:var(--paper)}
 
 <section class="sec" id="faq" style="padding-top:0">
   <div class="wrap faq">
-    <div><div class="eyebrow">Fragen</div><h2 class="h2 split" style="font-size:clamp(40px,5vw,76px)">Gut zu wissen, <em>bevor es losgeht.</em></h2></div>
+    <div class="faq-side"><div class="eyebrow">Fragen</div><h2 class="h2 split" style="font-size:clamp(40px,5vw,76px)">Gut zu wissen, <em>bevor es losgeht.</em></h2><p class="lede reveal">Deine Frage ist nicht dabei? Ruf uns einfach an.</p><div class="faq-call reveal"><small>Telefon, Mo bis Fr</small><a href="tel:+4939124369982">0391 24369982</a></div></div>
     <div id="faqList"></div>
   </div>
 </section>
@@ -650,7 +661,7 @@ const a1=REV;
 $("#mq1").innerHTML=`<div class="mq-in">${qHtml(a1)}</div><div class="mq-in" aria-hidden="true">${qHtml(a1)}</div>`;
 
 const FAQ=[["Ich habe noch kein Tattoo. Bin ich bei euch richtig?","Auf jeden Fall. Viele kamen zum ersten Mal zu uns. Wir erklären dir alles in Ruhe, und du kannst jederzeit eine Pause machen."],["Was kostet ein Tattoo?","Das hängt von Größe, Stil, Stelle und Aufwand ab. Den Preis besprechen wir offen in der Beratung, bevor es losgeht. Ohne Überraschungen."],["Wie schnell bekomme ich einen Termin?","Meist schneller, als du denkst. Ruf an oder schick uns deine Anfrage, dann finden wir zeitnah einen Termin."],["Könnt ihr mein altes Tattoo überdecken?","Cover-Ups gehören zu unseren Stärken. Bring dein altes Tattoo zur Beratung mit, dann schauen wir gemeinsam, was möglich ist."],["Ab welchem Alter darf ich mich tätowieren lassen?","Tattoos stechen wir ab 18 Jahren. Bitte bring einen gültigen Ausweis mit."],["Wie pflege ich mein neues Tattoo?","Nach dem Termin bekommst du eine genaue Pflegeanleitung. Wenn während der Heilung Fragen auftauchen, sind wir für dich da."]];
-$("#faqList").innerHTML=FAQ.map(([q,a],i)=>`<div class="qa reveal"><button aria-expanded="false" aria-controls="ans${i}">${q}<i class="pm" aria-hidden="true"></i></button><div class="ans" id="ans${i}"><p>${a}</p></div></div>`).join("");
+$("#faqList").innerHTML=FAQ.map(([q,a],i)=>`<div class="qa reveal"><button aria-expanded="false" aria-controls="ans${i}"><span class="qn">0${i+1}</span><span>${q}</span><i class="pm" aria-hidden="true"></i></button><div class="ans" id="ans${i}"><p>${a}</p></div></div>`).join("");
 
 
 /* Galerie: seitlich scrollen, ziehen, Pfeile */
@@ -668,6 +679,7 @@ $("#faqList").innerHTML=FAQ.map(([q,a],i)=>`<div class="qa reveal"><button aria-
  tr.addEventListener("pointerup",up);tr.addEventListener("pointercancel",up);
  tr.addEventListener("click",e=>{if(moved>6){e.preventDefault();e.stopPropagation()}},true);}
 
+{const nv=$("nav.top");const nb=()=>nv.classList.toggle("bg",scrollY>innerHeight*.5);addEventListener("scroll",nb,{passive:true});nb();}
 /* Öffnungszeiten laut Google-Eintrag */
 const H=[["Montag","10–18"],["Dienstag","10–18"],["Mittwoch","12–18"],["Donnerstag","10–18"],["Freitag","10–18"],["Samstag",""],["Sonntag",""]];
 const now=new Date(),di=(now.getDay()+6)%7;
@@ -764,7 +776,7 @@ let lenis=null;
 const go=(href)=>{const t=$(href);if(!t)return;if(lenis)lenis.scrollTo(t,{offset:href==="#top"?0:-10,duration:1.6});else t.scrollIntoView({behavior:reduce?"auto":"smooth"})};
 $$('a[href^="#"]').forEach(a=>a.addEventListener("click",e=>{const h=a.getAttribute("href");if(h.length<2||!$(h))return;e.preventDefault();toggleMenu(false);go(h)}));
 
-$$(".qa button").forEach(b=>b.addEventListener("click",()=>{const qa=b.parentElement,ans=qa.querySelector(".ans"),open=!qa.classList.contains("open");qa.classList.toggle("open",open);b.setAttribute("aria-expanded",open);
+$$(".qa button").forEach(b=>b.addEventListener("click",()=>{const qa=b.parentElement,ans=qa.querySelector(".ans"),open=!qa.classList.contains("is-open");qa.classList.toggle("is-open",open);b.setAttribute("aria-expanded",open);
  if(hasG&&!reduce)gsap.to(ans,{height:open?"auto":0,duration:.7,ease:"power3.inOut",onComplete:()=>ScrollTrigger.refresh()});else ans.style.height=open?"auto":"0"}));
 
 function countUp(){ $$("#nums b[data-to]").forEach(b=>{const to=+b.dataset.to,dec=+(b.dataset.dec||0),pre=b.dataset.pre||"",suf=b.dataset.suf||"";const fmt=x=>pre+x.toLocaleString("de-DE",{minimumFractionDigits:dec,maximumFractionDigits:dec})+suf;
