@@ -175,12 +175,19 @@ body.menu-open #burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)
 .frame{position:relative;aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:var(--ink2)}
 .frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .8s,transform 1.4s cubic-bezier(.2,.8,.2,1)}
 .frame img.on{opacity:1;transform:none}
+.svc-dots{display:none}
 @media(max-width:860px){.svc2{grid-template-columns:1fr}.svc-media{display:none}
- .si,.si.on{opacity:1;grid-template-columns:92px minmax(0,1fr);gap:16px;padding:16px 0;align-items:center}
+ .svc-list{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;border-top:0;margin:0 calc(-1*max(5vw,20px));padding:0 max(5vw,20px) 4px;scroll-padding-inline:max(5vw,20px);scrollbar-width:none;overscroll-behavior-x:contain}
+ .svc-list::-webkit-scrollbar{display:none}
+ .si,.si.on{flex:0 0 80%;scroll-snap-align:start;opacity:1;display:grid;grid-template-columns:1fr;border:0;padding:0;gap:0}
  .si .no{display:none}
- .sth{display:block;width:92px;height:112px;object-fit:cover;border-radius:12px}
- .si h3,.si.on h3{transform:none;font-size:26px}
- .si p{max-height:none;opacity:1;margin-top:6px;font-size:14.5px;line-height:1.5}}
+ .si>div{display:contents}
+ .sth{display:block;grid-area:1/1;width:100%;aspect-ratio:4/5;height:auto;object-fit:cover;border-radius:18px}
+ .si h3,.si.on h3{grid-area:1/1;align-self:end;transform:none;font-size:30px;padding:70px 20px 18px;border-radius:0 0 18px 18px;background:linear-gradient(transparent,rgba(10,9,8,.85));color:var(--paper);z-index:1}
+ .si p{grid-area:2/1;max-height:none;opacity:1;margin-top:14px;font-size:15px;line-height:1.5}
+ .svc-dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+ .svc-dots i{width:7px;height:7px;border-radius:50%;background:var(--line2);transition:background .3s,width .3s}
+ .svc-dots i.on{background:var(--paper);width:22px;border-radius:4px}}
 /* Services rows */
 .svc-head{display:flex;justify-content:space-between;align-items:end;gap:40px;flex-wrap:wrap;margin-bottom:44px}
 .rows{border-top:1px solid var(--line2)}
@@ -479,7 +486,7 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
       <div><div class="eyebrow">Leistungen</div><h2 class="h2 split">Was wir <em>stechen.</em></h2></div>
       <p class="lede reveal">Vom ersten kleinen Fineline-Motiv bis zum großen Projekt über mehrere Sitzungen. Jedes Tattoo entsteht individuell für dich.</p>
     </div>
-    <div class="svc2"><div class="svc-list" id="rows"></div><div class="svc-media"><div class="frame" id="svcFrame"></div></div></div>
+    <div class="svc2"><div><div class="svc-list" id="rows"></div><div class="svc-dots" id="svcDots" aria-hidden="true"></div></div><div class="svc-media"><div class="frame" id="svcFrame"></div></div></div>
   </div>
 </section>
 
@@ -713,6 +720,7 @@ const SVC=[["Realistic","Porträts, Tiere und Szenen mit Licht, Tiefe und weiche
 $("#rows").innerHTML=SVC.map(([h,p,k],i)=>`<div class="si${i?"":" on"}" tabindex="0" data-i="${i}"><span class="no">0${i+1}</span><img class="sth" src="${IMGS[k]}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join("");
 $("#svcFrame").innerHTML=SVC.map(([h,,k],i)=>`<img class="${i?"":"on"}" src="${IMGS[k]}" alt="Beispiel ${h}">`).join("");
 const svcSet=i=>{$$(".si").forEach((e,j)=>e.classList.toggle("on",j==i));$$("#svcFrame img").forEach((e,j)=>e.classList.toggle("on",j==i))};
+{const L=$("#rows"),D=$("#svcDots");D.innerHTML=SVC.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("");L.addEventListener("scroll",()=>{const w=L.querySelector(".si").offsetWidth+14,k=Math.round(L.scrollLeft/w);$$("i",D).forEach((d,j)=>d.classList.toggle("on",j===k))},{passive:true});}
 $$(".si").forEach(e=>{e.addEventListener("mouseenter",()=>svcSet(+e.dataset.i));e.addEventListener("focus",()=>svcSet(+e.dataset.i));e.addEventListener("click",()=>svcSet(+e.dataset.i))});
 
 const STEPS=[["Idee &amp; Beratung","Du erzählst, wir hören zu. Motiv, Stil, Größe und Stelle, ehrlich beraten. Auch wenn es dein erstes Tattoo ist."],["Entwurf &amp; Schablone","Wir zeichnen dein Motiv individuell für dich und passen es an, bis du es liebst. Dann wird die Schablone übertragen."],["Stechen","Steril, konzentriert und in entspannter Atmosphäre. Du kannst jederzeit Pause machen. Wir haben Zeit."],["Heilung &amp; Pflege","Du bekommst eine genaue Pflegeanleitung, und wir sind für dich da, bis alles perfekt verheilt ist."]];
@@ -979,7 +987,7 @@ function init(){
  try{buildEngraved()}catch(e){console.error(e)}
  if(!hasG||reduce){staticMode();return}
  gsap.registerPlugin(ScrollTrigger,...(window.SplitText?[SplitText]:[]));
- if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:1,virtualScroll:d=>{const t=d.event&&d.event.target;return !(t&&t.closest&&t.closest("#track")&&Math.abs(d.deltaX)>Math.abs(d.deltaY))}});lenis.on("scroll",ScrollTrigger.update);lenis.on("scroll",e=>{$("nav.top").classList.toggle("hide",e.direction===1&&e.scroll>innerHeight*.6&&!document.body.classList.contains("menu-open"))});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+ if(window.Lenis){lenis=new Lenis({lerp:.085,wheelMultiplier:1,virtualScroll:d=>{const t=d.event&&d.event.target;return !(t&&t.closest&&t.closest("#track,.svc-list")&&Math.abs(d.deltaX)>Math.abs(d.deltaY))}});lenis.on("scroll",ScrollTrigger.update);lenis.on("scroll",e=>{$("nav.top").classList.toggle("hide",e.direction===1&&e.scroll>innerHeight*.6&&!document.body.classList.contains("menu-open"))});gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
  lenis&&lenis.stop();
  fitWM();
  const SP=window.SplitText;
@@ -1013,7 +1021,7 @@ function init(){
  /* Haltung: Wörter füllen sich */
  if(SP){const s=new SP("#stmt",{type:"words"});gsap.fromTo(s.words,{opacity:.12},{opacity:1,stagger:.1,ease:"none",scrollTrigger:{trigger:"#stmt",start:"top 78%",end:"bottom 42%",scrub:.6}})}
 
- if(!fine)$$(".si").forEach(e=>ScrollTrigger.create({trigger:e,start:"top 60%",end:"bottom 60%",onToggle:t=>{if(t.isActive)svcSet(+e.dataset.i)}}));
+if(false)$$(".si").forEach(e=>ScrollTrigger.create({trigger:e,start:"top 60%",end:"bottom 60%",onToggle:t=>{if(t.isActive)svcSet(+e.dataset.i)}}));
  gsap.from(".svc-media .frame",{clipPath:"inset(20% 12% 20% 12% round 18px)",duration:1.6,ease:"expo.out",scrollTrigger:{trigger:".svc2",start:"top 80%"}});
 
  /* Galerie: Bilder gleiten leicht beim seitlichen Scrollen */
