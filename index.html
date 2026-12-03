@@ -769,8 +769,14 @@ $("#faqList").innerHTML=FAQ.map(([q,a],i)=>`<div class="qa reveal"><button aria-
 const H=[["Montag","10–18"],["Dienstag","10–18"],["Mittwoch","12–18"],["Donnerstag","10–18"],["Freitag","10–18"],["Samstag",""],["Sonntag",""]];
 const now=new Date(),di=(now.getDay()+6)%7;
 $("#hours").innerHTML=H.map(([d,h],i)=>`<span class="${i===di?"t":""}">${d}</span><span class="${i===di?"t":""}" style="white-space:nowrap">${h?h+" Uhr":"geschlossen"}</span>`).join("");
-{const oh=H[di][1],on=$("#openNow"),lab=on.lastElementChild;
- if(oh){const[a,b]=oh.split("–").map(Number),t=now.getHours()+now.getMinutes()/60;if(t>=a&&t<b){on.classList.add("yes");lab.textContent=`Jetzt geöffnet, bis ${b} Uhr`}else lab.textContent=t<a?`Öffnet heute um ${a} Uhr`:"Heute geschlossen"}else lab.textContent="Heute geschlossen"}
+{const on=$("#openNow"),lab=on.lastElementChild;
+ const next=(d,t)=>{for(let k=0;k<8;k++){const j=(d+k)%7,h=H[j][1];if(!h)continue;const o=+h.split("–")[0];if(k===0&&t>=o)continue;return k===0?`öffnet heute um ${o} Uhr`:k===1?`öffnet morgen um ${o} Uhr`:`öffnet ${H[j][0]} um ${o} Uhr`}return""};
+ const upd=()=>{const n=new Date(),d=(n.getDay()+6)%7,t=n.getHours()+n.getMinutes()/60,h=H[d][1];on.classList.remove("yes");
+  if(!h){lab.textContent=`Heute geschlossen · ${next(d,t)}`;return}
+  const[a,b]=h.split("–").map(Number);
+  if(t>=a&&t<b){on.classList.add("yes");lab.textContent=`Jetzt geöffnet · bis ${b} Uhr`}
+  else lab.textContent=`Aktuell geschlossen · ${t<a?next(d,t):next((d+1)%7,-1).replace("heute","morgen")}`};
+ upd();setInterval(upd,60000);}
 
 /* ================= Tinte (WebGL) ================= */
 const cv=$("#ink");let gl=null,U={},mouse=[.72,.5],mT=[.72,.5],hov=0,hovT=0,inkIntro={v:0},running=true;
