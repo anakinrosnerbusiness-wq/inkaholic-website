@@ -378,7 +378,10 @@ form{display:grid;gap:22px;background:var(--ink2);border:1px solid var(--line2);
 footer.site{background:var(--ink);color:var(--muted2);overflow:hidden;padding-top:60px}
 footer.site .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:14px;padding-bottom:30px;border-bottom:1px solid var(--line2)}
 footer.site nav{display:flex;gap:26px;flex-wrap:wrap}
-footer.site a{text-decoration:none}footer.site a:hover{color:var(--paper)}
+footer.site a{text-decoration:none}
+a.addr{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s,color .3s}
+a.addr:hover{background-size:100% 1px}
+a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color:var(--paper)}
 .giant{font-size:clamp(48px,8vw,120px);color:var(--paper);display:flex;justify-content:center;padding:clamp(36px,5vw,64px) 0 clamp(30px,4vw,52px);overflow:hidden}
 .giant span{display:inline-block}
 
@@ -402,7 +405,7 @@ footer.site a{text-decoration:none}footer.site a:hover{color:var(--paper)}
 </nav>
 <div id="menu" aria-hidden="true">
   <a href="#leistungen">Leistungen</a><a href="#motive">Motive</a><a href="#team">Team</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a>
-  <div class="small">Breiter Weg 227 · Keplerpassage · 0391 24369982</div>
+  <div class="small"><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Inkaholic+Tattoo-+und+Piercingstudio+Magdeburg&amp;query_place_id=ChIJAQDw2vD1pUcRgC8zFLY1Dg8" target="_blank" rel="noopener" title="Standort in Google Maps öffnen">Breiter Weg 227 · Keplerpassage</a> · 0391 24369982</div>
 </div>
 
 <header class="hero" id="top">
@@ -509,7 +512,7 @@ footer.site a{text-decoration:none}footer.site a:hover{color:var(--paper)}
       <h2 class="h2 split">Erzähl uns von <em>deiner Idee.</em></h2>
       <p class="lede reveal" style="margin-top:28px">Ein paar Eckdaten reichen. Wir melden uns mit einem Termin für die Beratung, kostenlos und unverbindlich.</p>
       <div class="info reveal">
-        <div class="r"><span class="k">Studio</span><span>Breiter Weg 227 · Keplerpassage<br>39104 Magdeburg<br><a href="https://www.google.com/maps/dir/?api=1&destination=Breiter+Weg+227+39104+Magdeburg" target="_blank" rel="noopener">Route planen →</a></span></div>
+        <div class="r"><span class="k">Studio</span><span><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Inkaholic+Tattoo-+und+Piercingstudio+Magdeburg&amp;query_place_id=ChIJAQDw2vD1pUcRgC8zFLY1Dg8" target="_blank" rel="noopener" title="Standort in Google Maps öffnen">Breiter Weg 227 · Keplerpassage<br>39104 Magdeburg</a><br><a href="https://www.google.com/maps/dir/?api=1&destination=Breiter+Weg+227+39104+Magdeburg" target="_blank" rel="noopener">Route planen →</a></span></div>
         <div class="r"><span class="k">Telefon</span><a href="tel:+4939124369982">0391 24369982</a></div>
         <div class="r"><span class="k">E-Mail</span><a href="mailto:inkaholicmagdeburg@gmx.de">inkaholicmagdeburg@gmx.de</a></div>
         <div class="r"><span class="k">Social</span><span><a href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener">Instagram</a> · <a href="https://www.facebook.com/INKaholicMagdeburg/" target="_blank" rel="noopener">Facebook</a></span></div>
@@ -560,7 +563,7 @@ footer.site a{text-decoration:none}footer.site a:hover{color:var(--paper)}
 
 <footer class="site">
   <div class="wrap row">
-    <span>Tattoo- und Piercingstudio · Breiter Weg 227 · 39104 Magdeburg</span>
+    <span>Tattoo- und Piercingstudio · <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Inkaholic+Tattoo-+und+Piercingstudio+Magdeburg&amp;query_place_id=ChIJAQDw2vD1pUcRgC8zFLY1Dg8" target="_blank" rel="noopener" title="Standort in Google Maps öffnen">Breiter Weg 227 · 39104 Magdeburg</a></span>
     <nav aria-label="Rechtliches"><a href="#impressum">Impressum</a><a href="#datenschutz">Datenschutz</a><a href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/INKaholicMagdeburg/" target="_blank" rel="noopener">Facebook</a></nav>
   </div>
   <div class="giant" id="giant" aria-hidden="true"><span class="lg" ><span class="t"><b>INK</b><i>AHOLIC</i></span><span class="b">MAGDEBURG <svg viewBox="0 0 60 16" aria-hidden="true"><path d="M0,9 H22 L25,3 L29,15 L33,1 L36,9 H60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><small>TATTOOSTUDIO</small></span></span></div>
