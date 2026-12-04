@@ -81,7 +81,7 @@ nav.top.hide{transform:translateY(-110%)}
 @media(max-width:980px){
  nav.top.herom:not(.bg) #burger{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
  nav.top.herom:not(.bg) .brand{filter:drop-shadow(0 0 3px #efe8dd) drop-shadow(0 0 8px #efe8dd) drop-shadow(0 0 16px #efe8dd)}
- #burger i{height:2px}}
+ #burger i{height:2px;margin:6px auto;transition:transform .5s,opacity .3s}}
 nav.top::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .4s,background .4s;z-index:-1}
 nav.top.bg::before{opacity:1}
 nav.top.light::before{background:color-mix(in srgb,var(--ink) 86%,transparent)}
@@ -113,8 +113,9 @@ nav.top a,nav.top button{pointer-events:auto}
 #menu.open{clip-path:inset(0 0 0 0)}
 #menu a{font:200 clamp(42px,11vw,72px)/1.1 var(--serif);text-decoration:none;display:block}
 #menu .small{margin-top:40px;font-size:15px;color:var(--muted2)}
-body.menu-open #burger i:first-child{transform:translateY(3.75px) rotate(45deg)}
-body.menu-open #burger i:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+body.menu-open #burger i:first-child{transform:translateY(8px) rotate(45deg)}
+body.menu-open #burger i:nth-child(2){opacity:0}
+body.menu-open #burger i:last-child{transform:translateY(-8px) rotate(-45deg)}
 @media(max-width:980px){.nl{display:none}#burger{display:block}}
 
 /* Hero */
@@ -444,7 +445,7 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
       <li><a href="#bewertungen"><span data-t="Bewertungen">Bewertungen</span></a></li>
       <li><a class="cta" href="#kontakt"><span data-t="Termin anfragen">Termin anfragen</span></a></li>
     </ul>
-    <button id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i></button>
+    <button id="burger" aria-label="Menü" aria-expanded="false"><i></i><i></i><i></i></button>
   </div>
 </nav>
 <div id="menu" aria-hidden="true">
