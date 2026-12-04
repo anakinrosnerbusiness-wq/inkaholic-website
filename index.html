@@ -352,6 +352,22 @@ body.menu-open #burger i:last-child{transform:translateY(-8px) rotate(-45deg)}
 #vDone pre{white-space:pre-wrap;font:14px/1.55 var(--sans);background:#0a0908;border-radius:12px;padding:16px;margin:0;color:#cfc6b9}
 #vDone p{margin:0;color:var(--muted2)}#vDone b{color:var(--paper)}
 @media(max-width:600px){.gscore{flex-wrap:wrap;width:100%}.gscore b{font-size:72px}.gscore>div{flex:1}.gbtn{width:100%;justify-content:center}.rev-head{margin-bottom:32px}.seg{display:grid;grid-template-columns:1fr 1fr}.seg span{padding:0 10px}}
+/* Bild-Ansicht */
+#lb{position:fixed;inset:0;z-index:120;background:rgba(10,9,8,.92);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:max(5vw,20px);opacity:0;transition:opacity .35s}
+#lb[hidden]{display:none}
+#lb.on{opacity:1}
+#lb figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:14px;max-width:min(92vw,760px)}
+#lb img{max-width:100%;max-height:78vh;border-radius:18px;object-fit:contain;display:block;transform:scale(.94);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 30px 80px rgba(0,0,0,.5);user-select:none;-webkit-user-drag:none}
+#lb.on img{transform:none}
+#lb figcaption{color:var(--paper);font:300 20px var(--serif);text-align:center}
+#lb figcaption small{display:block;font:500 13px var(--sans);color:var(--muted2);margin-top:2px}
+.lb-x,.lb-n{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(20,18,16,.6);color:#fff;font-size:18px;cursor:pointer;transition:background .3s}
+.lb-x:hover,.lb-n:hover{background:rgba(255,255,255,.15)}
+.lb-x{top:max(3vw,16px);right:max(3vw,16px)}
+.lb-n{top:50%;transform:translateY(-50%)}
+.lb-p{left:max(2vw,10px)}.lb-f{right:max(2vw,10px)}
+@media(max-width:600px){.lb-n{top:auto;bottom:max(4vw,18px);transform:none}.lb-p{left:calc(50% - 58px)}.lb-f{right:calc(50% - 58px)}#lb img{max-height:70vh}}
+.card .pic img,.sth{cursor:zoom-in}
 /* FAQ */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px}
 .qa{border-top:1px solid var(--line);transition:background .4s}
@@ -435,6 +451,12 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
 </head>
 <body>
 
+<div id="lb" role="dialog" aria-modal="true" aria-label="Bild ansehen" hidden>
+  <button class="lb-x" id="lbX" aria-label="Schließen">✕</button>
+  <button class="lb-n lb-p" id="lbP" aria-label="Vorheriges Bild">←</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-n lb-f" id="lbN" aria-label="Nächstes Bild">→</button>
+</div>
 <nav class="top" aria-label="Hauptmenü">
   <div class="wrap">
     <a class="brand lg" href="#top" data-hov aria-label="INKaholic Magdeburg"><span class="t"><b>INK</b><i>AHOLIC</i></span><span class="b">MAGDEBURG <svg viewBox="0 0 60 16" aria-hidden="true"><path d="M0,9 H22 L25,3 L29,15 L33,1 L36,9 H60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><small>TATTOOSTUDIO</small></span></a>
@@ -784,6 +806,19 @@ $("#faqList").innerHTML=FAQ.map(([q,a],i)=>`<div class="qa reveal"><button aria-
   $("#vText").textContent=txt;$("#vMail").href="mailto:inkaholicmagdeburg@gmx.de?subject="+encodeURIComponent("Gutschein-Anfrage – "+v("v-name"))+"&body="+encodeURIComponent(txt);
   vf.hidden=true;$("#vDone").hidden=false;if(window.ScrollTrigger)ScrollTrigger.refresh()});
  $("#vCopy").addEventListener("click",async e=>{const s=e.currentTarget.querySelector("span");try{await navigator.clipboard.writeText($("#vText").textContent);s.textContent="Kopiert ✓"}catch(_){s.textContent="Bitte markieren und kopieren"}});}
+/* Bild-Ansicht für die Karussells */
+{const lb=$("#lb"),im=$("#lbImg"),cap=$("#lbCap");let set=[],idx=0,last=null;
+ const show=i=>{idx=(i+set.length)%set.length;const it=set[idx];im.src=it.src;im.alt=it.alt;cap.innerHTML=it.cap};
+ const open=(list,i,from)=>{set=list;last=from;show(i);lb.hidden=false;requestAnimationFrame(()=>lb.classList.add("on"));if(lenis)lenis.stop();document.documentElement.style.overflow="hidden";$("#lbX").focus({preventScroll:true})};
+ const close=()=>{lb.classList.remove("on");setTimeout(()=>{lb.hidden=true},350);if(lenis)lenis.start();document.documentElement.style.overflow="";if(last)last.focus&&last.focus({preventScroll:true})};
+ const gal=()=>CARDS.map(([k,st,n])=>({src:IMGS[k],alt:"Tattoo "+n,cap:`${n}<small>${st}</small>`}));
+ const svc=()=>SVC.map(([h,,k])=>({src:IMGS[k],alt:"Beispiel "+h,cap:h}));
+ $("#track").addEventListener("click",e=>{const el=document.elementFromPoint(e.clientX,e.clientY)||e.target;const c=el.closest(".card:not(.end)");if(!c)return;const i=[...$$("#track .card:not(.end)")].indexOf(c);open(gal(),i,c)});
+ $("#rows").addEventListener("click",e=>{const t=e.target.closest(".sth");if(!t)return;open(svc(),+t.closest(".si").dataset.i,t)});
+ $("#lbX").onclick=close;$("#lbP").onclick=e=>{e.stopPropagation();show(idx-1)};$("#lbN").onclick=e=>{e.stopPropagation();show(idx+1)};
+ lb.addEventListener("click",e=>{if(e.target===lb)close()});
+ addEventListener("keydown",e=>{if(lb.hidden)return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(idx-1);if(e.key==="ArrowRight")show(idx+1)});
+ let sx=null;lb.addEventListener("touchstart",e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener("touchend",e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(idx+(d<0?1:-1));sx=null});}
 /* Öffnungszeiten laut Google-Eintrag */
 const H=[["Montag","10–18"],["Dienstag","10–18"],["Mittwoch","12–18"],["Donnerstag","10–18"],["Freitag","10–18"],["Samstag",""],["Sonntag",""]];
 const now=new Date(),di=(now.getDay()+6)%7;
