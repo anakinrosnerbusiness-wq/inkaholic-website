@@ -78,6 +78,10 @@ p{margin:0 0 1em}
 /* Nav */
 nav.top{position:fixed;top:0;left:0;right:0;z-index:80;color:var(--ink);pointer-events:none;transition:transform .7s cubic-bezier(.7,0,.2,1)}
 nav.top.hide{transform:translateY(-110%)}
+@media(max-width:980px){
+ nav.top.herom:not(.bg) #burger{color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+ nav.top.herom:not(.bg) .brand{filter:drop-shadow(0 0 3px #efe8dd) drop-shadow(0 0 8px #efe8dd) drop-shadow(0 0 16px #efe8dd)}
+ #burger i{height:2px}}
 nav.top::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--paper) 86%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);opacity:0;transition:opacity .4s,background .4s;z-index:-1}
 nav.top.bg::before{opacity:1}
 nav.top.light::before{background:color-mix(in srgb,var(--ink) 86%,transparent)}
