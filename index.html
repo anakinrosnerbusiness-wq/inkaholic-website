@@ -368,6 +368,15 @@ body.menu-open #burger i:last-child{transform:translateY(-8px) rotate(-45deg)}
 .lb-p{left:max(2vw,10px)}.lb-f{right:max(2vw,10px)}
 @media(max-width:600px){.lb-n{top:auto;bottom:max(4vw,18px);transform:none}.lb-p{left:calc(50% - 58px)}.lb-f{right:calc(50% - 58px)}#lb img{max-height:70vh}}
 .card .pic img,.sth{cursor:zoom-in}
+/* Gutscheinkarte skaliert mit ihrer Breite */
+.vcard{container-type:inline-size;padding:6.5cqw 7cqw}
+.vcard .brand.lg{font-size:clamp(18px,6.4cqw,34px)}
+.vcard .v{font-size:clamp(26px,10cqw,52px);margin-top:1cqw}
+.vcard .vamt{font-size:clamp(17px,5.6cqw,30px)}
+.vcard .vfor{font-size:clamp(11px,2.8cqw,13px)}
+.vcard .r{font-size:clamp(10px,2.6cqw,12px)}
+.vcard .r span:first-child{max-width:40%}
+.vcard #vArt{right:-2%;top:6%;width:33%;height:72%}
 /* FAQ */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px}
 .qa{border-top:1px solid var(--line);transition:background .4s}
