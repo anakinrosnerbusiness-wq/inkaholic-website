@@ -364,6 +364,8 @@ nav.top.bg .prog{opacity:1}
 .tm span{color:var(--red);font-size:14px;font-weight:600}
 .tm a{font-size:13.5px;color:var(--muted);text-decoration:none}.tm a:hover{color:var(--ink)}
 .tm.hire .tm-ph{background:var(--red);color:#fff}
+.tm-ph.mono{background:radial-gradient(120% 90% at 30% 20%,#2a2724,var(--ink));color:var(--paper)}
+.tm-ph.mono b{font:italic 200 clamp(90px,10vw,150px)/1 var(--serif);opacity:.9}
 .tm.hire .tm-ph b{font:italic 300 clamp(30px,3vw,44px) var(--serif)}
 .tm.hire span{color:var(--muted);font-weight:400}
 .team-note{margin-top:28px;color:var(--muted)}
@@ -517,6 +519,13 @@ form{display:grid;gap:22px;background:var(--ink2);border:1px solid var(--line2);
 @media(max-width:520px){.two{grid-template-columns:1fr}.info .r{grid-template-columns:1fr;gap:4px}}
 
 /* Footer */
+.legal{background:var(--ink);color:var(--muted2);padding:clamp(56px,7vw,96px) 0 20px;border-bottom:1px solid rgba(239,232,221,.08);font-size:14.5px;line-height:1.7}
+.legal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,96px)}
+.legal h2{font:300 clamp(28px,3vw,38px) var(--serif);color:var(--paper);margin:0 0 18px}
+.legal p{margin:0 0 16px;max-width:52ch}
+.legal b{color:var(--paper);font-weight:600}
+.legal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(239,232,221,.3)}
+@media(max-width:760px){.legal-grid{grid-template-columns:1fr}}
 footer.site{background:var(--ink);color:var(--muted2);overflow:hidden;padding-top:60px}
 footer.site .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:14px;padding-bottom:30px;border-bottom:1px solid var(--line2)}
 footer.site nav{display:flex;gap:26px;flex-wrap:wrap}
@@ -751,6 +760,21 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
   </div>
 </section>
 
+<section class="legal" id="impressum" aria-labelledby="impH">
+  <div class="wrap legal-grid">
+    <div>
+      <h2 id="impH">Impressum</h2>
+      <p><b>Angaben gemäß § 5 DDG</b><br>Jessica Heiland<br>INKaholic Magdeburg (Einzelunternehmen)<br>Breiter Weg 227<br>39104 Magdeburg</p>
+      <p><b>Kontakt</b><br>Telefon: <a href="tel:+4939124369982">0391 24369982</a><br>E-Mail: <a href="mailto:inkaholicmagdeburg@gmx.de">inkaholicmagdeburg@gmx.de</a></p>
+      <p><b>Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV</b><br>Jessica Heiland, Anschrift wie oben</p>
+      <p><b>Verbraucherstreitbeilegung</b><br>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+    </div>
+    <div id="datenschutz">
+      <h2>Datenschutz</h2>
+      <p>Die vollständige Datenschutzerklärung wird gerade erstellt und hier in Kürze ergänzt. Bei Fragen zum Umgang mit deinen Daten erreichst du uns jederzeit unter <a href="mailto:inkaholicmagdeburg@gmx.de">inkaholicmagdeburg@gmx.de</a>.</p>
+    </div>
+  </div>
+</section>
 <footer class="site">
   <div class="wrap row">
     <span>Tattoo- und Piercingstudio · <a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Inkaholic+Tattoo-+und+Piercingstudio+Magdeburg&amp;query_place_id=ChIJAQDw2vD1pUcRgC8zFLY1Dg8" target="_blank" rel="noopener" title="Standort in Google Maps öffnen">Breiter Weg 227 · 39104 Magdeburg</a></span>
@@ -846,8 +870,8 @@ const CARDS=[["cow","Fineline","Highland-Rind"],["lion","Linework","Löwe"],["sk
 $("#track").innerHTML=CARDS.map(([k,s,n])=>`<figure class="card"><div class="pic"><img src="${IMGS[k]}" alt="Tattoo ${n.replace(/&amp;/g,"und")}, ${s}" loading="lazy"></div><figcaption class="cap"><b>${n}</b><span>${s}</span></figcaption></figure>`).join("")+`<a class="card end" href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener"><h3>Mehr Arbeiten auf <em style="font-style:italic">Instagram</em></h3><span class="ig">@inkaholic_magdeburg <span>→</span></span></a>`;
 
 const TEAM_OLD=[["J","Jessi","Tattoo Artist","Filigran, akkurat, mit viel Liebe zum Detail. Kundinnen schreiben, dass sie selbst sehr eigene Vorstellungen mehr als erfüllt.",""],["A","Andrii","Tattoo Artist","„Ein Meister seines Fachs“, so beschreiben ihn seine Kunden. Saubere Arbeit zu einem fairen Preis.",""],["C","Charleen","Piercing","Ruhige Hand und sterile Arbeit. Für dein erstes Piercing oder das nächste in Gold.",""],["+","Dein Platz?","Wir suchen Verstärkung",`Du bist Tattoo Artist und suchst ein Studio mit Herz? <a href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener">Schreib uns auf Instagram</a>.`,"red"]];
-const TEAM=[["t_jessi","Jessi","Fineline · Sketch","jessi.tattooartist"],["t_andrii","Andrii","Tattoo Artist",""],["t_cris","Cris","Fineline · Linework","itsflyink"],["t_george","George","Tattoo Artist",""],["t_anna","Anna","Tattoo Artist",""]];
-$("#team-list").innerHTML=TEAM.map(([k,n,r,ig],i)=>`<figure class="tm reveal"><div class="tm-ph"><img src="${IMGS[k]}" alt="${n} beim Tätowieren" loading="lazy"></div><figcaption><h3>${n}</h3><span>${r}</span>${ig?`<a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a>`:""}</figcaption></figure>`).join("")+`<a class="tm hire reveal" href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener"><div class="tm-ph"><b>Dein Platz?</b></div><figcaption><h3>Wir suchen dich</h3><span>Tattoo Artist mit Herz? Schreib uns auf Instagram.</span></figcaption></a>`;
+const TEAM=[["t_jessi","Jessi","Inhaberin · Fineline, Dotwork, Aquarell","jessi.tattooartist"],["t_andrii","Andrii","Realistic, Minimalistisch und mehr",""],["t_cris","Cristina","Fineline","itsflyink"],["","Christoph","Praktikant · Old School, New School",""]];
+$("#team-list").innerHTML=TEAM.map(([k,n,r,ig],i)=>`<figure class="tm reveal"><div class="tm-ph${k?"":" mono"}">${k?`<img src="${IMGS[k]}" alt="${n} beim Tätowieren" loading="lazy">`:`<b aria-hidden="true">${n[0]}</b>`}</div><figcaption><h3>${n}</h3><span>${r}</span>${ig?`<a href="https://www.instagram.com/${ig}/" target="_blank" rel="noopener">@${ig}</a>`:""}</figcaption></figure>`).join("")+`<a class="tm hire reveal" href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener"><div class="tm-ph"><b>Dein Platz?</b></div><figcaption><h3>Wir suchen dich</h3><span>Tattoo Artist mit Herz? Schreib uns auf Instagram.</span></figcaption></a>`;
 
 const REV=[["Für mich mit Abstand das beste Tattoo-Studio in Magdeburg! Ich komme seit über zehn Jahren hierher. Die Beratung ist immer ehrlich, professionell und individuell.", "S. S."], ["Ein tolles Studio mit sehr freundlichen und kompetenten Tätowierern. Jessi konnte meine Wünsche mehr als erfüllen, sehr filigran und akkurat.", "Petra R."], ["Es war mein erstes Tattoo und ich hatte echt große Angst, aber das ganze Team hat sich total lieb um mich gekümmert. Das Ergebnis ist perfekt.", "Jolina W."], ["Ich bin schon beim dritten Projekt in diesem Studio, und das aus gutem Grund. Die handwerkliche Arbeit ist auf einem unglaublich hohen Niveau.", "Tobias G."], ["Schon beim Reinkommen fühlt man sich wohl: modern, sauber, eine richtig entspannte Atmosphäre. Hygiene und Professionalität stehen an erster Stelle.", "Alexandra H."], ["Egal ob beim Zeichnen, bei den Ideen, der Beratung, der Hygiene oder der Kommunikation – alles passt.", "Valentin B."], ["Sehr nettes inhabergeführtes Tattoostudio. Super nette Beratung, sehr präzise Arbeit. Es wird sehr auf Hygiene geachtet.", "S. H."], ["Ich bekomme immer relativ schnell Termine, man muss keine Monate warten. Die Künstler sind alle super lieb.", "Kimberly F."], ["Andrii ist wirklich ein Meister seines Fachs. Dicke Empfehlung, super Arbeit zu einem mehr als fairen Preis.", "Luise W."], ["Wundervolles Studio. Schon mehrfach hier gewesen, absoluter Safe Place.", "Maya B."]];
 const qHtml=list=>list.map(([t,n])=>`<blockquote class="q" style="margin:0"><p>„${t}“</p><footer><div class="who"><span class="av" aria-hidden="true">${n[0]}</span><span><b>${n}</b><small>via Google</small></span></div><span class="stars">★★★★★</span></footer></blockquote>`).join("");
@@ -1178,7 +1202,7 @@ function init(){
  /* Menüfarbe je nach Abschnitt */
  {const nav=$("nav.top");nav.classList.add("herom");let darkN=0;
   
-  $$(".dark,.gal,.nums,footer.site").forEach(sec=>ScrollTrigger.create({trigger:sec,start:"top 60px",end:"bottom 60px",onToggle:t=>{darkN+=t.isActive?1:-1;nav.classList.toggle("light",darkN>0)}}));}
+  $$(".dark,.gal,.nums,.legal,footer.site").forEach(sec=>ScrollTrigger.create({trigger:sec,start:"top 60px",end:"bottom 60px",onToggle:t=>{darkN+=t.isActive?1:-1;nav.classList.toggle("light",darkN>0)}}));}
  /* Hero-Parallax beim Wegscrollen */
  gsap.fromTo(".hero .inner,.hero-foot",{yPercent:0,opacity:1},{immediateRender:false,yPercent:18,opacity:.15,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
  gsap.to("#ink",{scale:1.12,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
