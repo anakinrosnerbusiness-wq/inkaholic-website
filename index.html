@@ -109,11 +109,33 @@ nav.top a,nav.top button{pointer-events:auto}
 .nl .cta span::after{line-height:38px}
 .nl .cta span{line-height:38px}
 #burger{display:none;width:48px;height:48px;background:none;border:0;color:inherit;cursor:pointer}
-#burger i{display:block;width:26px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .5s}
-#menu{position:fixed;inset:0;z-index:79;background:var(--ink);color:var(--paper);clip-path:inset(0 0 100% 0);transition:clip-path .9s cubic-bezier(.77,0,.18,1);display:flex;flex-direction:column;justify-content:center;padding:0 max(6vw,24px)}
-#menu.open{clip-path:inset(0 0 0 0)}
-#menu a{font:200 clamp(42px,11vw,72px)/1.1 var(--serif);text-decoration:none;display:block}
-#menu .small{margin-top:40px;font-size:15px;color:var(--muted2)}
+#burger i{display:block;width:26px;height:1.5px;background:currentColor;margin:6px auto;transition:transform .55s cubic-bezier(.7,0,.2,1),opacity .3s}
+#menu{position:fixed;inset:0;margin:0!important;align-items:stretch!important;text-align:left!important;z-index:79;background:var(--ink);color:var(--paper);display:flex;flex-direction:column;justify-content:space-between;gap:28px;padding:calc(96px + env(safe-area-inset-top)) 24px calc(28px + env(safe-area-inset-bottom));overflow-y:auto;opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s .35s}
+#menu.open{opacity:1;visibility:visible;transition:opacity .45s ease,visibility 0s}
+#menu::before{content:"";position:fixed;inset:0;background:radial-gradient(120% 60% at 100% 0%,rgba(157,31,39,.22),transparent 60%);pointer-events:none}
+#menu a{text-decoration:none;color:inherit}
+.mm-links{display:flex;flex-direction:column;position:relative}
+.mm-links a{display:flex;align-items:baseline;gap:16px;padding:13px 0;border-bottom:1px solid rgba(239,232,221,.1)}
+.mm-links a:first-child{border-top:1px solid rgba(239,232,221,.1)}
+.mm-links .n{font:500 11px var(--sans);letter-spacing:.08em;color:var(--muted2);width:22px}
+.mm-links .l{font:300 clamp(32px,9vw,46px)/1.05 var(--serif);letter-spacing:-.01em}
+.mm-links a:active .l{color:#e8b4b8}
+.mm-links a,.mm-foot{opacity:0;transform:translateY(22px);transition:opacity .25s ease,transform .25s ease}
+#menu.open .mm-links a,#menu.open .mm-foot{opacity:1;transform:none;transition:opacity .6s ease calc(.08s + var(--i)*.055s),transform .8s cubic-bezier(.16,1,.3,1) calc(.08s + var(--i)*.055s)}
+.mm-foot{display:flex;flex-direction:column;gap:18px;position:relative}
+.mm-cta{display:flex;align-items:center;gap:10px;height:56px;padding:0 8px 0 20px;border-radius:999px;background:var(--red);color:#fff!important;font:600 16px var(--sans);box-shadow:0 14px 30px -12px rgba(157,31,39,.8)}
+.mm-cta .ar{margin-left:auto;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.16)}
+.mm-cta .dot{width:7px;height:7px;border-radius:50%;background:#b9b2a7;flex:none;position:relative}
+.mm-cta .dot.open{background:#5fd38a}
+.mm-cta .dot.open::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid #5fd38a;opacity:0;animation:dotp 2.2s ease-out infinite}
+.mm-info{display:grid;gap:10px}
+.mm-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border-radius:16px;background:rgba(239,232,221,.05);border:1px solid rgba(239,232,221,.09)}
+.mm-row .ic{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(239,232,221,.08);flex:none}
+.mm-row b{display:block;font:600 15px var(--sans)}
+.mm-row small{display:block;font-size:13px;color:var(--muted2);margin-top:2px}
+.mm-soc{display:flex;gap:22px;font-size:13px;font-weight:500;color:var(--muted2);padding-left:4px}
+.mm-soc a{text-decoration:underline!important;text-underline-offset:4px;text-decoration-color:rgba(239,232,221,.25)!important}
+@media(prefers-reduced-motion:reduce){.mm-links a,.mm-foot{transform:none!important}}
 body.menu-open #burger i:first-child{transform:translateY(8px) rotate(45deg)}
 body.menu-open #burger i:nth-child(2){opacity:0}
 body.menu-open #burger i:last-child{transform:translateY(-8px) rotate(-45deg)}
@@ -151,7 +173,14 @@ nav.top.bg .cta2 .ar{width:32px;height:32px}
 .cta2:hover .ar{transform:rotate(-45deg);background:#fff;color:var(--red)}
 nav.top .prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--red);transform-origin:left;transform:scaleX(0);opacity:0;transition:opacity .4s;pointer-events:none}
 nav.top.bg .prog{opacity:1}
-@media(max-width:980px){.cta2{display:none}nav.top .wrap{height:76px}nav.top.bg .wrap{height:64px}}
+@media(max-width:980px){.cta2{display:none}nav.top .wrap{height:76px}nav.top.bg .wrap{height:64px}
+ nav.top.bg::before,nav.top.light::before{background:rgba(15,14,13,.9)!important;border-bottom-color:rgba(239,232,221,.08)!important}
+ nav.top.bg,nav.top.light{color:var(--paper)}
+ nav.top.bg .brand,nav.top.light .brand,body.menu-open nav.top .brand{filter:none!important;color:var(--paper)}
+ nav.top.herom:not(.bg) #burger,body.menu-open #burger{color:#fff}
+ body.menu-open nav.top::before{opacity:0!important}
+ body.menu-open #burger{filter:none!important}
+ nav.top .prog{display:none}}
 @media (prefers-reduced-motion:reduce){.cta2 .dot.open::after{animation:none}}
 
 /* Hero */
@@ -519,9 +548,17 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
   </div>
 </nav>
 <div id="menu" aria-hidden="true">
-  <a href="#leistungen">Leistungen</a><a href="#motive">Motive</a><a href="#team">Team</a><a href="#bewertungen">Bewertungen</a><a href="#kontakt">Kontakt</a>
-  <div class="small"><a class="addr" href="https://www.google.com/maps/search/?api=1&amp;query=Inkaholic+Tattoo-+und+Piercingstudio+Magdeburg&amp;query_place_id=ChIJAQDw2vD1pUcRgC8zFLY1Dg8" target="_blank" rel="noopener" title="Standort in Google Maps öffnen">Breiter Weg 227 · Keplerpassage</a> · 0391 24369982</div>
+  <nav class="mm-links" aria-label="Mobiles Menü"><a href="#leistungen" style="--i:0"><span class="n">01</span><span class="l">Leistungen</span></a><a href="#motive" style="--i:1"><span class="n">02</span><span class="l">Motive</span></a><a href="#team" style="--i:2"><span class="n">03</span><span class="l">Team</span></a><a href="#bewertungen" style="--i:3"><span class="n">04</span><span class="l">Bewertungen</span></a><a href="#kontakt" style="--i:4"><span class="n">05</span><span class="l">Kontakt</span></a></nav>
+  <div class="mm-foot" style="--i:5">
+    <a class="mm-cta" href="#kontakt"><span class="dot" id="mmDot" aria-hidden="true"></span>Termin anfragen<span class="ar"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+    <div class="mm-info">
+      <a class="mm-row" href="https://www.google.com/maps/search/?api=1&amp;query=Inkaholic+Tattoo-+und+Piercingstudio+Magdeburg&amp;query_place_id=ChIJAQDw2vD1pUcRgC8zFLY1Dg8" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></span><span><b>Breiter Weg 227</b><small>Keplerpassage · 39104 Magdeburg</small></span></a>
+      <a class="mm-row" href="tel:+4939124369982"><span class="ic"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6.6 3.5h2.6l1.4 4-2 1.3a11 11 0 0 0 6.6 6.6l1.3-2 4 1.4v2.6a1.9 1.9 0 0 1-2 1.9A16.5 16.5 0 0 1 4.7 5.5a1.9 1.9 0 0 1 1.9-2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span><span><b>0391 24369982</b><small id="mmStatus">Mo–Fr geöffnet</small></span></a>
+    </div>
+    <div class="mm-soc"><a href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener">Instagram</a><a href="https://www.facebook.com/INKaholicMagdeburg/" target="_blank" rel="noopener">Facebook</a></div>
+  </div>
 </div>
+
 
 <header class="hero" id="top">
   <div class="hero-fallback" id="fallback" hidden></div>
@@ -858,12 +895,12 @@ $("#faqList").innerHTML=FAQ.map(([q,a],i)=>`<div class="qa reveal"><button aria-
  if(document.readyState==="complete")init();else addEventListener("load",init);setTimeout(init,60);
  requestAnimationFrame(tick);}
 
-{const nv=$("nav.top"),pg=$("#navProg");const nb=()=>{nv.classList.toggle("bg",scrollY>30);const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener("scroll",nb,{passive:true});nb();
+{const nv=$("nav.top"),pg=$("#navProg");const hero=$(".hero");const nb=()=>{nv.classList.toggle("bg",scrollY>30);nv.classList.toggle("herom",scrollY<hero.offsetHeight-70);const h=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${h>0?Math.min(1,scrollY/h):0})`};addEventListener("scroll",nb,{passive:true});nb();
  const ul=$(".nl"),ind=$(".nl .ind"),links=[...$$(".nl a")];
  const to=a=>{links.forEach(l=>l.classList.toggle("on",l===a));if(!a){ind.style.opacity=0;return}const r=a.getBoundingClientRect(),u=ul.getBoundingClientRect();ind.style.width=r.width+"px";ind.style.transform=`translateX(${r.left-u.left}px)`;ind.style.opacity=1};
  links.forEach(a=>{a.addEventListener("mouseenter",()=>to(a));a.addEventListener("focus",()=>to(a))});ul.addEventListener("mouseleave",()=>to(null));ul.addEventListener("focusout",e=>{if(!ul.contains(e.relatedTarget))to(null)});
  const dot=$("#navDot");const H={1:[10,18],2:[10,18],3:[12,18],4:[10,18],5:[10,18]};
- const st=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Berlin"})),h=H[d.getDay()],m=d.getHours()+d.getMinutes()/60,o=!!h&&m>=h[0]&&m<h[1];dot.classList.toggle("open",o);dot.parentElement.title=o?"Jetzt geöffnet":"Gerade geschlossen"};st();setInterval(st,60000);}
+ const st=()=>{const d=new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Berlin"})),h=H[d.getDay()],m=d.getHours()+d.getMinutes()/60,o=!!h&&m>=h[0]&&m<h[1];dot.classList.toggle("open",o);$("#mmDot").classList.toggle("open",o);dot.parentElement.title=o?"Jetzt geöffnet":"Gerade geschlossen";$("#mmStatus").textContent=o?`Jetzt geöffnet · bis ${h[1]} Uhr`:(h&&m<h[0]?`Heute ab ${h[0]} Uhr geöffnet`:"Gerade geschlossen")};st();setInterval(st,60000);}
 /* Gutschein-Dropdown */
 {const btn=$("#vBtn"),dd=$("#vDrop"),vf=$("#vForm"),err=$("#vErr");
  const setOpen=o=>{btn.setAttribute("aria-expanded",o);
@@ -992,7 +1029,8 @@ f.addEventListener("submit",e=>{e.preventDefault();const v=id=>$("#"+id).value.t
 $("#copy").addEventListener("click",async e=>{const s=e.currentTarget.querySelector("span");try{await navigator.clipboard.writeText($("#mailtext").textContent);s.textContent="Kopiert ✓"}catch(_){s.textContent="Bitte markieren und kopieren"}});
 
 const menu=$("#menu"),burger=$("#burger");
-const toggleMenu=o=>{document.body.classList.toggle("menu-open",o);menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);menu.setAttribute("aria-hidden",!o)};
+const toggleMenu=o=>{if(o===menu.classList.contains("open"))return;document.body.classList.toggle("menu-open",o);menu.classList.toggle("open",o);burger.setAttribute("aria-expanded",o);burger.setAttribute("aria-label",o?"Menü schließen":"Menü");menu.setAttribute("aria-hidden",!o);if(lenis){o?lenis.stop():lenis.start()}document.documentElement.style.overflow=o?"hidden":"";if(o)$("nav.top").classList.remove("hide")};
+addEventListener("keydown",e=>{if(e.key==="Escape")toggleMenu(false)});
 burger.addEventListener("click",()=>toggleMenu(!menu.classList.contains("open")));
 
 /* ================= Animation (GSAP + Lenis) ================= */
@@ -1128,7 +1166,7 @@ function init(){
 
  /* Menüfarbe je nach Abschnitt */
  {const nav=$("nav.top");nav.classList.add("herom");let darkN=0;
-  ScrollTrigger.create({trigger:".hero",start:"top top",end:"bottom 60px",onToggle:t=>nav.classList.toggle("herom",t.isActive)});
+  
   $$(".dark,.gal,.nums,footer.site").forEach(sec=>ScrollTrigger.create({trigger:sec,start:"top 60px",end:"bottom 60px",onToggle:t=>{darkN+=t.isActive?1:-1;nav.classList.toggle("light",darkN>0)}}));}
  /* Hero-Parallax beim Wegscrollen */
  gsap.fromTo(".hero .inner,.hero-foot",{yPercent:0,opacity:1},{immediateRender:false,yPercent:18,opacity:.15,ease:"none",scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
