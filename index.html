@@ -483,15 +483,30 @@ nav.top.bg .prog{opacity:1}
 .vcard .vfor{font-size:clamp(11px,2.8cqw,13px)}
 .vcard .r{font-size:clamp(10px,2.6cqw,12px)}
 .vcard .r span:first-child{max-width:40%}
-.vrose{position:absolute;right:-2%;top:-6%;height:118%;aspect-ratio:610/1000;pointer-events:none}
-.vrose img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 0 18px rgba(176,96,77,.25))}
-.vrose .vshine{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,236,224,.55) 46%,rgba(255,255,255,.85) 50%,rgba(255,236,224,.55) 54%,transparent 70%);background-size:300% 100%;background-position:var(--sx,120%) 0;mix-blend-mode:overlay;transition:background-position .5s ease-out}
-.vcard .vamt{font:italic 300 clamp(14px,4.4cqw,22px) var(--serif)!important;color:#e0a48f;margin-top:.6em}
-.vfacts{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
-.vfacts li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
-.vfacts b{font-weight:600}.vfacts span{color:var(--muted);text-align:right}
-.ct .info a.wa{display:inline-flex;align-items:center;gap:8px}.ct .info a.wa svg{color:#5fd38a}
-.vnote{font-size:14px;color:var(--muted);margin:0}
+.vcard{width:min(540px,100%)!important;aspect-ratio:1.6/1}
+.vframe{position:absolute;inset:10px;border-radius:15px;border:1px solid rgba(214,170,120,.28);pointer-events:none;z-index:1}
+.vrose{position:absolute;right:-4%;top:-1%;height:108%;aspect-ratio:646/1044;pointer-events:none;z-index:0}
+.vrose img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 6px 22px rgba(170,20,30,.28))}
+.vcard .v{line-height:1}
+.vfoil{display:inline-block;padding-right:.08em;background:linear-gradient(100deg,#9a6a3e 0%,#f3d6a8 22%,#b9844f 38%,#fff1d6 50%,#c08a52 62%,#f1cf9c 78%,#8f5f36 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out infinite}
+@keyframes foil{0%,100%{background-position:0% 0}50%{background-position:100% 0}}
+.vcard .vamt{display:block;font:500 normal clamp(9px,2.3cqw,11.5px) var(--sans)!important;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,232,221,.55)!important;margin-top:1.2em!important}
+.vcard .r{align-items:flex-end}
+.vfor{display:flex;align-items:flex-end;gap:8px;font:italic 300 clamp(13px,3.4cqw,17px) var(--serif);color:rgba(239,232,221,.7);max-width:none!important}
+.vfor i{display:block;width:clamp(80px,26cqw,150px);border-bottom:1px dashed rgba(214,170,120,.45);height:1em}
+.vno{font:500 clamp(9px,2.2cqw,11px) var(--sans);letter-spacing:.16em;color:#d6aa78;position:relative;z-index:2;text-shadow:0 1px 8px #000}
+.vshine{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,240,220,.13) 47%,rgba(255,255,255,.22) 50%,rgba(255,240,220,.13) 53%,transparent 65%);background-size:300% 100%;background-position:130% 0;animation:shine 7s ease-in-out 2s infinite}
+@keyframes shine{0%{background-position:130% 0}35%,100%{background-position:-30% 0}}
+.vstage{position:relative}
+.vstage::before{content:"";position:absolute;width:80%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(166,28,36,.16),transparent 65%);filter:blur(10px);z-index:-1}
+.vinfo{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding-top:6px}
+.vpill{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:var(--ink);color:var(--paper);font:600 13px var(--sans)}
+.vpill i{width:7px;height:7px;border-radius:50%;background:#e2434b;box-shadow:0 0 0 0 rgba(226,67,75,.6);animation:pulse 2.2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 9px rgba(226,67,75,0)}100%{box-shadow:0 0 0 0 rgba(226,67,75,0)}}
+.vinfo p{margin:0;color:var(--muted);font-size:15px;line-height:1.7}
+.vroute{font:600 15px var(--sans);color:var(--red);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.vroute span{display:inline-block;transition:transform .3s}.vroute:hover span{transform:translateX(4px)}
+@media(prefers-reduced-motion:reduce){.vfoil,.vshine,.vpill i{animation:none}}
 /* FAQ */
 .faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:70px}
 .qa{border-top:1px solid var(--line);transition:background .4s}
@@ -641,7 +656,7 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
     <div class="eyebrow">Unsere Haltung</div>
     <p class="big" id="stmt">Manche Orte fühlen sich sofort richtig an. Weil man sich gesehen fühlt. Weil hier nicht einfach tätowiert wird, <em>sondern zugehört.</em></p>
    </div>
-   <figure class="ph-st"><div class="ph-in"><img src="img/studio.jpg?v=37" alt="Empfang im INKaholic Studio in der Keplerpassage mit Logo am Tresen"></div><figcaption class="st-cap"><span class="sig">INKaholic Magdeburg</span><p>Jedes Tattoo beginnt bei uns mit einem Gespräch. Mit Zeit, einem offenen Ohr und dem Gespür für das, was zwischen den Zeilen liegt. Ein Safe Space für Mut, für Erinnerungen und für Neuanfänge.</p></figcaption></figure>
+   <figure class="ph-st"><div class="ph-in"><img src="img/studio.jpg?v=38" alt="Empfang im INKaholic Studio in der Keplerpassage mit Logo am Tresen"></div><figcaption class="st-cap"><span class="sig">INKaholic Magdeburg</span><p>Jedes Tattoo beginnt bei uns mit einem Gespräch. Mit Zeit, einem offenen Ohr und dem Gespür für das, was zwischen den Zeilen liegt. Ein Safe Space für Mut, für Erinnerungen und für Neuanfänge.</p></figcaption></figure>
   </div>
 </section>
 
@@ -688,20 +703,20 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
       <div class="eyebrow">Gutscheine</div>
       <h2 class="h2 split" style="margin-bottom:30px">Ein Geschenk, das <em>bleibt.</em></h2>
       <p class="lede reveal" style="margin-bottom:30px">Für Geburtstag, Weihnachten oder einfach so: Unsere Gutscheine gibt es direkt bei uns im Studio, über jeden Betrag und für jedes Motiv. Komm vorbei, wir stellen ihn dir gleich aus.</p>
-      <ul class="vfacts reveal">
-        <li><b>Nur im Studio</b><span>Breiter Weg 227, Keplerpassage</span></li>
-        <li><b>Jeder Betrag</b><span>Du entscheidest, wie viel</span></li>
-        <li><b>Persönlich</b><span>Mit Namen und Grußtext</span></li>
-      </ul>
-      <p class="vnote reveal">Öffnungszeiten: Mo, Di, Do, Fr 10–18 Uhr · Mi 12–18 Uhr</p>
+      <div class="vinfo reveal">
+        <span class="vpill"><i></i>Nur im Studio erhältlich</span>
+        <p>Breiter Weg 227, Keplerpassage<br>Mo, Di, Do, Fr 10–18 Uhr · Mi 12–18 Uhr</p>
+        <a class="vroute" href="https://www.google.com/maps/dir/?api=1&amp;destination=Inkaholic+Tattoo-+und+Piercingstudio+Breiter+Weg+227+Magdeburg" target="_blank" rel="noopener">Route planen <span aria-hidden="true">→</span></a>
+      </div>
     </div>
     <div class="vstage reveal">
       <div class="vcard" id="vcard">
-        <div class="vrose" aria-hidden="true"><img src="img/rose_foil.png?v=37" alt=""><i class="vshine"></i></div>
+        <div class="vframe" aria-hidden="true"></div>
+        <div class="vrose" aria-hidden="true"><img src="img/rose_card.png?v=38" alt=""></div>
         <div class="brand lg" aria-hidden="true"><span class="t"><b>INK</b><i>AHOLIC</i></span><span class="b">MAGDEBURG <svg viewBox="0 0 60 16" aria-hidden="true"><path d="M0,9 H22 L25,3 L29,15 L33,1 L36,9 H60" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><small>TATTOOSTUDIO</small></span></div>
-        <div class="v">Gutschein<span class="vamt">Ein Geschenk, das bleibt</span></div>
-        <div class="r"><span>Erhältlich im Studio</span><span>Breiter Weg 227 · Magdeburg</span></div>
-        <div class="sheen"></div>
+        <div class="v"><span class="vfoil">Gutschein</span><span class="vamt">Tattoo &amp; Piercing · Wert nach Wunsch</span></div>
+        <div class="r"><span class="vfor">Für <i></i></span><span class="vno">Nº 0227</span></div>
+        <div class="sheen"></div><i class="vshine" aria-hidden="true"></i>
       </div>
     </div>
   </div>
@@ -871,7 +886,7 @@ const ART={
 const artSvg=(k,cls="")=>{const A=ART[k];return`<svg viewBox="${A.vb}" class="${cls}" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${A.p.map(d=>`<path class="dp" pathLength="1" d="${d}" stroke="currentColor" stroke-width="1.3"/>`).join("")}${A.a.map(d=>`<path class="dp" pathLength="1" d="${d}" stroke="#c8434b" stroke-width="1.6"/>`).join("")}</svg>`};
 const setDraw=(els,v)=>els.forEach(e=>{e.style.strokeDasharray=1;e.style.strokeDashoffset=v});
 
-const IMGS={"t_george": "img/t_george.jpg?v=37", "corner": "img/corner.jpg?v=37", "divine": "img/divine.jpg?v=37", "skull": "img/skull.jpg?v=37", "tree": "img/tree.jpg?v=37", "sphinx": "img/sphinx.jpg?v=37", "sleeve": "img/sleeve.jpg?v=37", "moon": "img/moon.jpg?v=37", "t_anna": "img/t_anna.jpg?v=37", "daisy": "img/daisy.jpg?v=37", "lion": "img/lion.jpg?v=37", "medusa": "img/medusa.jpg?v=37", "piercing": "img/piercing.jpg?v=37", "studio": "img/studio.jpg?v=37", "lily": "img/lily.jpg?v=37", "t_jessi": "img/t_jessi.jpg?v=37", "flowers": "img/flowers.jpg?v=37", "t_cris": "img/t_cris.jpg?v=37", "cow": "img/cow.jpg?v=37", "heart": "img/heart.jpg?v=37", "wall": "img/wall.jpg?v=37", "bouquet": "img/bouquet.jpg?v=37", "t_andrii": "img/t_andrii.jpg?v=37", "rose_foil": "img/rose_foil.png?v=37"};
+const IMGS={"t_george": "img/t_george.jpg?v=38", "corner": "img/corner.jpg?v=38", "divine": "img/divine.jpg?v=38", "skull": "img/skull.jpg?v=38", "tree": "img/tree.jpg?v=38", "sphinx": "img/sphinx.jpg?v=38", "sleeve": "img/sleeve.jpg?v=38", "moon": "img/moon.jpg?v=38", "t_anna": "img/t_anna.jpg?v=38", "daisy": "img/daisy.jpg?v=38", "lion": "img/lion.jpg?v=38", "medusa": "img/medusa.jpg?v=38", "piercing": "img/piercing.jpg?v=38", "studio": "img/studio.jpg?v=38", "lily": "img/lily.jpg?v=38", "t_jessi": "img/t_jessi.jpg?v=38", "flowers": "img/flowers.jpg?v=38", "t_cris": "img/t_cris.jpg?v=38", "cow": "img/cow.jpg?v=38", "heart": "img/heart.jpg?v=38", "wall": "img/wall.jpg?v=38", "bouquet": "img/bouquet.jpg?v=38", "t_andrii": "img/t_andrii.jpg?v=38", "rose_foil": "img/rose_foil.png?v=38", "rose_card": "img/rose_card.png?v=38"};
 /* ================= Inhalte ================= */
 const SVC=[["Realistic","Porträts, Tiere und Szenen mit Licht, Tiefe und weichen Übergängen. In Black &amp; Grey oder Farbe.","skull"],["Fineline","Zarte, präzise Linien für kleine Motive, Schriftzüge und filigrane Kunst mit großer Wirkung.","lily"],["Custom Designs","Dein Motiv, nur einmal auf der Welt. Wir zeichnen es mit dir, bis es sich richtig anfühlt.","sphinx"],["Cover-Ups","Ein altes Tattoo, das nicht mehr zu dir passt? Wir geben ihm ein zweites Leben.","medusa"],["Piercing","Ohr, Nase, Zunge und mehr. Steril gestochen, mit Schmuck in Silber oder Gold.","piercing"]];
 $("#rows").innerHTML=SVC.map(([h,p,k],i)=>`<div class="si${i?"":" on"}" tabindex="0" data-i="${i}"><span class="no">0${i+1}</span><img class="sth" src="${IMGS[k]}" alt="" loading="lazy"><div><h3>${h}</h3><p>${p}</p></div></div>`).join("");
@@ -1237,10 +1252,9 @@ if(false)$$(".si").forEach(e=>ScrollTrigger.create({trigger:e,start:"top 60%",en
  /* Gutschein-Karte kippt */
  const vc=$("#vcard");
  gsap.from(vc,{rotateY:-35,rotateX:12,y:80,ease:"none",scrollTrigger:{trigger:vc,start:"top bottom",end:"center center",scrub:1}});
- if(fine){vc.addEventListener("pointermove",e=>{const r=vc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;gsap.to(vc,{rotateY:(x-.5)*18,rotateX:(.5-y)*14,duration:.6,ease:"power3"});vc.style.setProperty("--mx",x*100+"%");vc.style.setProperty("--my",y*100+"%");vc.querySelector(".vshine").style.setProperty("--sx",(110-x*120)+"%")});
+ if(fine){vc.addEventListener("pointermove",e=>{const r=vc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;gsap.to(vc,{rotateY:(x-.5)*18,rotateX:(.5-y)*14,duration:.6,ease:"power3"});vc.style.setProperty("--mx",x*100+"%");vc.style.setProperty("--my",y*100+"%")});
   vc.addEventListener("pointerleave",()=>gsap.to(vc,{rotateY:0,rotateX:0,duration:1,ease:"elastic.out(1,.5)"}))}
- gsap.fromTo(".vrose",{clipPath:"inset(100% 0 0 0)",opacity:0},{clipPath:"inset(0% 0 0 0)",opacity:1,duration:2.2,ease:"power3.inOut",scrollTrigger:{trigger:vc,start:"top 75%"}});
- gsap.fromTo(".vshine",{"--sx":"120%"},{"--sx":"-20%",duration:2.4,delay:1,ease:"power2.inOut",scrollTrigger:{trigger:vc,start:"top 75%"}});
+ gsap.fromTo(".vrose",{clipPath:"inset(0 0 100% 0)",opacity:0,y:20},{clipPath:"inset(0 0 0% 0)",opacity:1,y:0,duration:2,ease:"power3.out",scrollTrigger:{trigger:vc,start:"top 75%"}});
 
  /* Riesen-Schriftzug im Footer */
  gsap.from("#giant .lg",{yPercent:60,opacity:0,ease:"none",scrollTrigger:{trigger:"footer.site",start:"top bottom",end:"bottom bottom",scrub:1}});
