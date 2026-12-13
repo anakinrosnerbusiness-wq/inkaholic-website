@@ -537,6 +537,7 @@ nav.top.bg .prog{opacity:1}
 .info .k{color:var(--muted2);font-size:14px}
 .info a{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .5s}
 .info a:hover{background-size:100% 1px}
+.info a.wa{display:inline-flex;align-items:center;gap:8px;justify-self:start;white-space:nowrap}.info a.wa svg{color:#5fd38a;flex:none}
 .hours{display:grid;grid-template-columns:auto auto;gap:3px 26px;width:max-content}
 .hours .t{color:var(--rose);font-weight:600}
 .open{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;margin-top:10px;color:var(--muted2)}
@@ -577,6 +578,13 @@ form{display:grid;gap:22px;background:var(--ink2);border:1px solid var(--line2);
 .legal p{margin:0 0 16px;max-width:52ch}
 .legal b{color:var(--paper);font-weight:600}
 .legal a{color:inherit;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(239,232,221,.3)}
+.legal .dse{margin-top:6px;max-width:62ch}
+.legal .dse summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:10px;color:var(--paper);font-weight:600;padding:10px 0}
+.legal .dse summary::-webkit-details-marker{display:none}
+.legal .dse summary::after{content:"+";display:grid;place-items:center;width:22px;height:22px;border-radius:50%;border:1px solid rgba(239,232,221,.3);font-weight:400;transition:transform .3s}
+.legal .dse[open] summary::after{transform:rotate(45deg)}
+.legal .dse h3{font:600 14.5px var(--sans);color:var(--paper);margin:22px 0 8px}
+.legal .dse p{max-width:62ch}
 @media(max-width:760px){.legal-grid{grid-template-columns:1fr}}
 footer.site{background:var(--ink);color:var(--muted2);overflow:hidden;padding-top:60px}
 footer.site .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;font-size:14px;padding-bottom:30px;border-bottom:1px solid var(--line2)}
@@ -802,8 +810,30 @@ a.addr::after{content:" ↗";font-size:.8em;opacity:.6}footer.site a:hover{color
     </div>
     <div id="datenschutz">
       <h2>Datenschutz</h2>
-      <p>Die vollständige Datenschutzerklärung wird gerade erstellt und hier in Kürze ergänzt. Bei Fragen zum Umgang mit deinen Daten erreichst du uns jederzeit unter <a href="mailto:inkaholicmagdeburg@gmx.de">inkaholicmagdeburg@gmx.de</a>.</p>
+      <p>Kurz gesagt: Diese Website setzt keine Cookies, nutzt kein Tracking und keine Analyse-Tools. Schriften und Bilder liegen auf unserem eigenen Webspace, es werden keine Google Fonts geladen.</p>
+      <details class="dse" id="dseBox">
+        <summary>Vollständige Datenschutzerklärung lesen</summary>
+        <h3>1. Verantwortliche</h3>
+        <p>Jessica Heiland, INKaholic Magdeburg, Breiter Weg 227, 39104 Magdeburg<br>Telefon: <a href="tel:+4939124369982">0391 24369982</a> · E-Mail: <a href="mailto:inkaholicmagdeburg@gmx.de">inkaholicmagdeburg@gmx.de</a></p>
+        <h3>2. Hosting und Server-Logfiles</h3>
+        <p>Die Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf verarbeitet der Hoster technisch notwendige Daten wie IP-Adresse, Datum und Uhrzeit, aufgerufene Seite, Browser und Betriebssystem, um die Seite auszuliefern und vor Missbrauch zu schützen. Rechtsgrundlage ist unser berechtigtes Interesse an einer sicheren und stabilen Website (Art. 6 Abs. 1 lit. f DSGVO). Dabei können Daten in die USA übermittelt werden. Die Übermittlung stützt sich auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln der EU-Kommission.</p>
+        <h3>3. Kontaktformular und E-Mail</h3>
+        <p>Unser Anfrageformular speichert und versendet selbst keine Daten. Es erstellt nur einen Text, den du über dein eigenes E-Mail-Programm an uns schickst. Wenn du uns schreibst, verarbeiten wir deine Angaben (z. B. Name, Kontaktdaten, Tattoo-Idee, Bilder), um deine Anfrage zu beantworten und einen Termin abzustimmen (Art. 6 Abs. 1 lit. b DSGVO). Unser Postfach liegt bei GMX (1&amp;1 Mail &amp; Media GmbH, Montabaur). Wir löschen deine Nachrichten, wenn sie erledigt sind, außer gesetzliche Aufbewahrungspflichten stehen dem entgegen.</p>
+        <h3>4. Telefon und KI-Telefonassistentin</h3>
+        <p>Anrufe unter unserer Studionummer können von unserer digitalen Assistentin „Mia“ angenommen werden. Darauf weisen wir zu Beginn des Gesprächs hin. Mia beantwortet Fragen, nimmt dein Anliegen auf und kann Beratungstermine eintragen. Dabei werden deine Telefonnummer, der Gesprächsinhalt (Audio und Abschrift), dein Name, dein Anliegen und ggf. dein Terminwunsch verarbeitet.</p>
+        <p>Wir setzen dafür folgende Dienstleister ein: Retell AI, Inc. (USA) für die Sprachverarbeitung und Gesprächsführung sowie HighLevel, Inc. (USA) für Kontakte, Kalender und die Weiterleitung der Gesprächszusammenfassung per E-Mail an das Studio. Mit den Anbietern bestehen bzw. werden Verträge zur Auftragsverarbeitung geschlossen. Die Übermittlung in die USA stützt sich auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln. Gesprächsaufnahmen und Abschriften werden bei Retell nach 30 Tagen automatisch gelöscht. Kontakt- und Termindaten speichern wir, solange sie für deinen Termin und die Betreuung nötig sind.</p>
+        <p>Rechtsgrundlage ist die Bearbeitung deiner Anfrage und die Vorbereitung eines Termins (Art. 6 Abs. 1 lit. b DSGVO) sowie unser berechtigtes Interesse, auch während Sitzungen erreichbar zu sein (Art. 6 Abs. 1 lit. f DSGVO). Wenn du nicht mit der Assistentin sprechen möchtest, erreichst du uns per E-Mail, WhatsApp oder direkt im Studio.</p>
+        <h3>5. WhatsApp</h3>
+        <p>Du kannst uns über WhatsApp schreiben. Anbieter ist die WhatsApp Ireland Limited, Merrion Road, Dublin 4, Irland. Dabei verarbeiten wir deine Telefonnummer, deinen Namen und den Nachrichteninhalt, um deine Anfrage zu beantworten (Art. 6 Abs. 1 lit. b DSGVO). WhatsApp bzw. Meta kann Daten auch in die USA übermitteln. Bitte schick uns dort möglichst keine sensiblen Gesundheitsdaten. Die besprechen wir lieber persönlich im Studio.</p>
+        <h3>6. Links zu Instagram, Facebook und Google Maps</h3>
+        <p>Wir verlinken auf unsere Profile bei Instagram und Facebook (Meta Platforms Ireland Ltd., Dublin) und auf Google Maps (Google Ireland Ltd., Dublin). Das sind reine Links, es werden keine Inhalte dieser Anbieter eingebettet. Daten werden erst übertragen, wenn du einen Link anklickst. Dann gelten die Datenschutzbestimmungen des jeweiligen Anbieters.</p>
+        <h3>7. Deine Rechte</h3>
+        <p>Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der Verarbeitung deiner Daten, auf Datenübertragbarkeit sowie auf Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 15 bis 21 DSGVO). Eine erteilte Einwilligung kannst du jederzeit für die Zukunft widerrufen. Schreib uns dafür einfach an <a href="mailto:inkaholicmagdeburg@gmx.de">inkaholicmagdeburg@gmx.de</a>.</p>
+        <p>Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für uns zuständigen: Die Landesbeauftragte für den Datenschutz Sachsen-Anhalt, Otto-von-Guericke-Straße 34a, 39104 Magdeburg.</p>
+        <p>Stand: Dezember 2026</p>
+      </details>
     </div>
+
   </div>
 </section>
 <footer class="site">
@@ -956,6 +986,7 @@ const FAQ=[["Ich habe noch kein Tattoo. Bin ich bei euch richtig?","Auf jeden Fa
 $("#faqList").innerHTML=FAQ.map(([q,a],i)=>`<div class="qa reveal"><button aria-expanded="false" aria-controls="ans${i}"><span class="qn">0${i+1}</span><span>${q}</span><i class="pm" aria-hidden="true"></i></button><div class="ans" id="ans${i}"><p>${a}</p></div></div>`).join("");
 
 
+$$('a[href="#datenschutz"]').forEach(a=>a.addEventListener("click",()=>{const d=$("#dseBox");if(d)d.open=true}));
 /* Galerie: Endlos-Karussell, läuft von selbst, pausiert bei Hover, Ziehen und Bildansicht */
 {const tr=$("#track"),pv=$("#gPrev"),nx=$("#gNext"),segW=$("#gSeg"),gNum=$("#gNum"),gName=$("#gName");
  const base=[...tr.children];const NB=base.length;$("#gTot").textContent=String(NB).padStart(2,"0");
