@@ -363,9 +363,16 @@ nav.top.bg .prog{opacity:1}
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,2vw,30px);margin-top:44px}
 .tm{margin:0;text-decoration:none;color:inherit;display:block;text-align:left;background:none;border:0;padding:0;font:inherit;cursor:pointer;width:100%}
 .tm-ph{position:relative}
+.tm-ph{width:100%}
+.tm-ph.mono{width:100%;height:auto;border-radius:16px;font:inherit}
+.tm-ph.mono::before{content:"";padding-bottom:100%;grid-area:1/1}.tm-ph.mono>b{grid-area:1/1}
+.tm-ph.mono b{font:italic 200 clamp(90px,10vw,150px)/1 var(--serif);color:rgba(239,232,221,.85)}
+.split-h>div{padding-bottom:.16em;margin-bottom:-.16em}
 .tm-more{position:absolute;left:12px;bottom:12px;display:inline-flex;align-items:center;gap:8px;padding:8px 12px 8px 14px;border-radius:999px;background:rgba(15,14,13,.72);color:var(--paper);font:600 12.5px var(--sans);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;transform:translateY(6px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
 .tm-more i{font-style:normal;width:18px;height:18px;border-radius:50%;background:var(--red);display:grid;place-items:center;font-size:13px}
-.tm:hover .tm-more,.tm:focus-visible .tm-more{opacity:1;transform:none}
+.tm .tm-more{opacity:1;transform:none;background:rgba(239,232,221,.94)!important;color:var(--ink)!important;box-shadow:0 6px 20px rgba(0,0,0,.25);padding:9px 10px 9px 16px;font-size:13px}
+.tm .tm-more i{color:#fff}
+.tm:hover .tm-more,.tm:focus-visible .tm-more{background:#fff!important;transform:translateY(-2px)}
 @media(hover:none){.tm-more{opacity:1;transform:none}}
 .tm-cap{padding-top:14px;display:flex;flex-direction:column;gap:6px}
 .tm-cap h3{font-size:30px;font-weight:300;margin:0}
@@ -979,7 +986,7 @@ const TEAM=[
  {k:"t_andrii",n:"Andrii",role:"Tattoo Artist",styles:["Realistic","Minimalistisch","Alles andere"],ig:"",about:"",fav:"",since:""},
  {k:"t_cris",n:"Cristina",role:"Tattoo Artist",styles:["Fineline"],ig:"itsflyink",about:"",fav:"",since:""},
  {k:"",n:"Christoph",role:"Praktikant",styles:["Old School","New School"],ig:"",about:"",fav:"",since:""}];
-$("#team-list").innerHTML=TEAM.map((m,i)=>`<button type="button" class="tm reveal" data-i="${i}" aria-haspopup="dialog"><div class="tm-ph${m.k?"":" mono"}">${m.k?`<img src="${IMGS[m.k]}" alt="${m.n}" loading="lazy">`:`<b aria-hidden="true">${m.n[0]}</b>`}<span class="tm-more">Steckbrief <i>+</i></span></div><span class="tm-cap"><h3>${m.n}</h3><span class="tm-role">${m.role}</span><span class="tm-tags">${m.styles.map(s=>`<em>${s}</em>`).join("")}</span></span></button>`).join("")+`<a class="tm hire reveal" href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener"><div class="tm-ph"><b>Dein Platz?</b></div><span class="tm-cap"><h3>Wir suchen dich</h3><span class="tm-role">Tattoo Artist mit Herz? Schreib uns auf Instagram.</span></span></a>`;
+$("#team-list").innerHTML=TEAM.map((m,i)=>`<button type="button" class="tm reveal" data-i="${i}" aria-haspopup="dialog"><div class="tm-ph${m.k?"":" mono"}">${m.k?`<img src="${IMGS[m.k]}" alt="${m.n}" loading="lazy">`:`<b aria-hidden="true">${m.n[0]}</b>`}<span class="tm-more">Steckbrief ansehen <i>+</i></span></div><span class="tm-cap"><h3>${m.n}</h3><span class="tm-role">${m.role}</span><span class="tm-tags">${m.styles.map(s=>`<em>${s}</em>`).join("")}</span></span></button>`).join("")+`<a class="tm hire reveal" href="https://www.instagram.com/inkaholic_magdeburg/" target="_blank" rel="noopener"><div class="tm-ph"><b>Dein Platz?</b></div><span class="tm-cap"><h3>Wir suchen dich</h3><span class="tm-role">Tattoo Artist mit Herz? Schreib uns auf Instagram.</span></span></a>`;
 {const d=$("#tDlg"),ph=$("#tdPh"),ig=$("#tdIg");let last=null;
  const F=[["Stile",m=>m.styles.join(", ")],["Über mich",m=>m.about],["Am liebsten",m=>m.fav],["Dabei seit",m=>m.since]];
  const open=(i,from)=>{const m=TEAM[i];last=from;ph.innerHTML=m.k?`<img src="${IMGS[m.k]}" alt="${m.n}">`:`<b>${m.n[0]}</b>`;$("#tdN").textContent=m.n;$("#tdR").textContent=m.role;
